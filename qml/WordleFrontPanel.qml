@@ -108,7 +108,7 @@ Item {
             secondsPlayed: wordle.secondsPlayed
         }
 
-        HarbourIconTextButton {
+        HarbourIconButton {
             y: header._buttonCenter - height/2
             anchors {
                 left: parent.left
@@ -121,7 +121,7 @@ Item {
             FadeAnimation on opacity {}
         }
 
-        HarbourIconTextButton {
+        HarbourIconButton {
             y: header._buttonCenter - height/2
             anchors {
                 right: parent.right

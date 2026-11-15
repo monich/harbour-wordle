@@ -60,7 +60,7 @@ SOURCES += \
 HARBOUR_QML_COMPONENTS = \
     $${HARBOUR_LIB_QML}/HarbourBadge.qml \
     $${HARBOUR_LIB_QML}/HarbourHighlightIcon.qml \
-    $${HARBOUR_LIB_QML}/HarbourIconTextButton.qml \
+    $${HARBOUR_LIB_QML}/HarbourIconButton.qml \
     $${HARBOUR_LIB_QML}/HarbourShakeAnimation.qml \
     $${HARBOUR_LIB_QML}/HarbourPressEffect.qml
 
