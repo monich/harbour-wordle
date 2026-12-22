@@ -42,6 +42,38 @@ Item {
         }
     }
 
+    // A hardware keyboard types the letters of the keypad; Enter submits, Backspace deletes
+    Keys.onPressed: {
+        if (!active) {
+            return
+        }
+        if (event.key === Qt.Key_Backspace) {
+            _keyPressed("\b")
+            event.accepted = true
+        } else if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
+            _keyPressed("\n")
+            event.accepted = true
+        } else if (event.text.length === 1) {
+            var letter = event.text.toLowerCase()
+            if (!Wordle.isFunctionalKey(letter) && wordle.keypad.join("").indexOf(letter) >= 0) {
+                _keyPressed(letter)
+                event.accepted = true
+            }
+        }
+    }
+
+    onActiveChanged: {
+        if (active) {
+            forceActiveFocus()
+        }
+    }
+
+    Component.onCompleted: {
+        if (active) {
+            forceActiveFocus()
+        }
+    }
+
     SilicaFlickable {
         id: flickable
 
