@@ -1,5 +1,6 @@
 {
     "name": "Русский",
     "enconding": "KOI8-R",
-    "keypad": [ "йцукенгшщзхъ", "фывапролджэ", "\nячсмитьбю\b" ]
+    "keypad": [ "йцукенгшщзхъ", "фывапролджэ", "\nячсмитьбю\b" ],
+    "layout": [ "qwertyuiop[]", "asdfghjkl;'", "\nzxcvbnm,.\b" ]
 }

@@ -868,6 +868,19 @@ WordleGame::canSubmitInput() const
     return iPrivate->canSubmitInput();
 }
 
+QString
+WordleGame::mapKey(
+    QString aLetter) const
+{
+    if (aLetter.length() == 1) {
+        const QChar letter = aLetter.at(0).toLower();
+        const QChar mapped(iPrivate->iLanguage.mapKey(letter));
+
+        return QString(mapped.isNull() ? letter : mapped);
+    }
+    return QString();
+}
+
 int
 WordleGame::knownLetterState(
     QString aLetter) const

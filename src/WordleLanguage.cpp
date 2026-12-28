@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2022-2025 Slava Monich <slava@monich.com>
+ * Copyright (C) 2022-2026 Slava Monich <slava@monich.com>
  * Copyright (C) 2022 Jolla Ltd.
  *
  * You may use this file under the terms of the BSD license as follows:
@@ -76,6 +76,7 @@ public:
     static const QString INFO_KEY_NAME;
     static const QString INFO_KEY_ENCODING;
     static const QString INFO_KEY_KEYPAD;
+    static const QString INFO_KEY_LAYOUT;
 
     static QMap<QString, Private*> gLanguageMap;
     typedef int (*Comparator)(const void*, const void*);
@@ -85,6 +86,7 @@ public:
 
     bool isValid();
     bool isAllowed(QString aWord);
+    QChar mapKey(QChar);
     QString randomWord();
     const char* wordsData();
     const char* extWordsData();
@@ -96,6 +98,7 @@ public:
     const QString iLanguageCode;
     QString iName;
     QStringList iKeypad;
+    QStringList iLayout;
     QTextCodec* iTextCodec;
     Comparator iCompare;
     int iCharSize;
@@ -115,6 +118,7 @@ const QString WordleLanguage::Private::XWORDS_FILE("xwords");
 const QString WordleLanguage::Private::INFO_KEY_NAME("name");
 const QString WordleLanguage::Private::INFO_KEY_ENCODING("enconding");
 const QString WordleLanguage::Private::INFO_KEY_KEYPAD("keypad");
+const QString WordleLanguage::Private::INFO_KEY_LAYOUT("layout");
 
 QMap<QString, WordleLanguage::Private*> WordleLanguage::Private::gLanguageMap;
 
@@ -138,10 +142,16 @@ WordleLanguage::Private::Private(
     if (HarbourJson::load(infoFile.absoluteFilePath(), info)) {
         iName = info.value(INFO_KEY_NAME).toString();
         iKeypad = info.value(INFO_KEY_KEYPAD).toStringList();
+        iLayout = info.value(INFO_KEY_LAYOUT).toStringList();
+        if (iLayout.size() > iKeypad.size()) {
+            iLayout.erase(iLayout.begin() + iKeypad.size(), iLayout.end());
+        }
+
         QByteArray enc(info.value(INFO_KEY_ENCODING).toString().toLatin1());
         if (enc.isEmpty()) {
             enc = QByteArray("ascii");
         }
+
         TODO("Support multibyte encodings");
         iCharSize = 1;
         iCompare = Compare1;
@@ -150,6 +160,7 @@ WordleLanguage::Private::Private(
             const QFileInfo wordsFileInfo(dataDir, WORDS_FILE);
             const QFileInfo extWordsFileInfo(dataDir, XWORDS_FILE);
             const int wordSize = WORDLE_WORD_LENGTH * iCharSize;
+
             iExtWordsCount = (int)(extWordsFileInfo.size()/wordSize);
             iWordsCount = (int)(wordsFileInfo.size()/wordSize);
             iWordsFile.setFileName(wordsFileInfo.absoluteFilePath());
@@ -262,7 +273,28 @@ WordleLanguage::Private::isAllowed(
     return false;
 }
 
-// Comparators for single-byte encoding
+QChar
+WordleLanguage::Private::mapKey(
+    QChar aChar)
+{
+    for (int i = 0; i < iLayout.size(); i++) {
+        const QString& block(iLayout.at(i));
+        const int pos = block.indexOf(aChar, Qt::CaseInsensitive);
+
+        if (pos >= 0) {
+            const QString& map(iKeypad.at(i));
+
+            if (map.size() > pos) {
+                return map.at(pos);
+            } else {
+                break;
+            }
+        }
+    }
+    return aChar;
+}
+
+// Comparator for single-byte encoding
 int
 WordleLanguage::Private::Compare1(
     const void* aData1,
@@ -363,6 +395,13 @@ WordleLanguage::getKeypad() const
     return iPrivate ? iPrivate->iKeypad : QStringList();
 }
 
+QChar
+WordleLanguage::mapKey(
+    QChar aChar) const
+{
+    return iPrivate->mapKey(aChar);
+}
+
 QString
 WordleLanguage::randomWord() const
 {
@@ -380,12 +419,13 @@ QList<WordleLanguage>
 WordleLanguage::availableLanguages()
 {
     QList<WordleLanguage> languages;
-
     QDir dataDir(PlatformApp::pathTo(Private::DATA_DIR).toLocalFile());
     QStringList dirs(dataDir.entryList(QDir::Dirs | QDir::NoDotAndDotDot, QDir::Name));
     const int n = dirs.count();
+
     for (int i = 0; i < n; i++) {
         WordleLanguage language(dirs.at(i));
+
         if (language.isValid()) {
             languages.append(language);
         }

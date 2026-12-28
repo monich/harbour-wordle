@@ -1,5 +1,6 @@
 {
     "name": "Suomi",
     "enconding": "windows-1252",
-    "keypad": [ "qwertyuiop", "asdfghjkläö", "\nzxcvbnm\b" ]
+    "keypad": [ "qwertyuiop", "asdfghjklöä", "\nzxcvbnm\b" ],
+    "layout": [ "qwertyuiop", "asdfghjkl;'", "\nzxcvbnm\b" ]
 }

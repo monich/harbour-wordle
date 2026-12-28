@@ -54,7 +54,7 @@ Item {
             _keyPressed("\n")
             event.accepted = true
         } else if (event.text.length === 1) {
-            var letter = event.text.toLowerCase()
+            var letter = wordle.mapKey(event.text.toLowerCase())
             if (!Wordle.isFunctionalKey(letter) && wordle.keypad.join("").indexOf(letter) >= 0) {
                 _keyPressed(letter)
                 event.accepted = true

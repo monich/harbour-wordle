@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2022-2024 Slava Monich <slava@monich.com>
+ * Copyright (C) 2022-2026 Slava Monich <slava@monich.com>
  * Copyright (C) 2022 Jolla Ltd.
  *
  * You may use this file under the terms of the BSD license as follows:
@@ -75,7 +75,7 @@ public:
         GameWon
     };
 
-    explicit WordleGame(QObject* aParent = Q_NULLPTR);
+    explicit WordleGame(QObject* parent = Q_NULLPTR);
     ~WordleGame();
 
     QString language() const;
@@ -99,6 +99,7 @@ public:
     bool canDeleteLastLetter() const;
     bool canSubmitInput() const;
 
+    Q_INVOKABLE QString mapKey(QString) const;
     Q_INVOKABLE int knownLetterState(QString) const;
     Q_INVOKABLE bool inputLetter(QString);
     Q_INVOKABLE void deleteLastLetter();

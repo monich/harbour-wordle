@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2022-2024 Slava Monich <slava@monich.com>
+ * Copyright (C) 2022-2026 Slava Monich <slava@monich.com>
  * Copyright (C) 2022 Jolla Ltd.
  *
  * You may use this file under the terms of the BSD license as follows:
@@ -59,6 +59,7 @@ public:
     int getWordCount() const;
     int getExtraWordCount() const;
     const QStringList getKeypad() const;
+    QChar mapKey(QChar) const;
 
     WordleLanguage& operator = (const WordleLanguage&);
     bool equals(const WordleLanguage& aLang) const { return iPrivate == aLang.iPrivate; }
