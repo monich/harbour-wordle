@@ -12,6 +12,7 @@ The idea was borrowed from [https://www.powerlanguage.co.uk/wordle/](https://web
 
 The following dictionaries are included:
 
+* Čeština
 * Deutsch
 * English
 * Español
